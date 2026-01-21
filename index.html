@@ -4,49 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple Calculator</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <div class="calculator">
+    <div class="calculator-card">
         
         <header>
             <h3>Simple Calculator</h3>
         </header>
 
-        <hr>
-
         <section class="display-container">
             <span>Display: [</span>
-            <div id="display" style="display: inline-block;">0</div>
+            <div id="display">0</div>
             <span>]</span>
         </section>
 
-        <br>
-
         <section class="numpad-container">
-            <div class="row">
-                <button id="btn-7">7</button>
-                <button id="btn-8">8</button>
-                <button id="btn-9">9</button>
-            </div>
-            <div class="row">
-                <button id="btn-4">4</button>
-                <button id="btn-5">5</button>
-                <button id="btn-6">6</button>
-            </div>
-            <div class="row">
-                <button id="btn-1">1</button>
-                <button id="btn-2">2</button>
-                <button id="btn-3">3</button>
-            </div>
-            <div class="row">
-                <button id="btn-0">0</button>
-                <button id="btn-decimal">.</button>
-                <button id="btn-equals">=</button>
-            </div>
-        </section>
+            <button id="btn-7">7</button>
+            <button id="btn-8">8</button>
+            <button id="btn-9">9</button>
+            
+            <button id="btn-4">4</button>
+            <button id="btn-5">5</button>
+            <button id="btn-6">6</button>
 
-        <br>
+            <button id="btn-1">1</button>
+            <button id="btn-2">2</button>
+            <button id="btn-3">3</button>
+
+            <button id="btn-0">0</button>
+            <button id="btn-decimal">.</button>
+            <button id="btn-equals">=</button>
+        </section>
 
         <section class="controls-container">
             <button id="btn-add">[ + ]</button>
@@ -56,16 +46,11 @@
             <button id="btn-clear">[ AC ]</button>
         </section>
 
-        <hr>
-
         <section class="history-container">
-            <div>History:</div>
+            <strong>History:</strong>
             <div id="history-list">
-                <div>• 10 + 5 = 15</div>
-                <div>• 20 - 8 = 12</div>
-                <div>• 5 × 3 = 15</div>
-            </div>
-            <div>&#9492; (latest)</div>
+                </div>
+            <div class="latest-label">&#9492; (latest)</div>
         </section>
 
     </div>

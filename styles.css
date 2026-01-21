@@ -1,0 +1,119 @@
+/* จัดหน้าเว็บให้อยู่กึ่งกลาง */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #fff;
+}
+
+/* กล่องเครื่องคิดเลขหลัก */
+.calculator-card {
+    border: 2px solid #000; /* ขอบหนาด้านนอกสุด */
+    padding: 20px;
+    width: 320px;
+    background-color: #fff;
+}
+
+/* ส่วนหัว */
+header {
+    text-align: center;
+    border-bottom: 2px solid #000;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+h3 {
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ส่วนแสดงผล (Display) */
+.display-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#display {
+    flex-grow: 1;
+    text-align: right;
+    padding: 0 15px;
+}
+
+/* --- ส่วนปุ่มตัวเลข (แก้ไขตรงนี้เพื่อให้เรียง 3 ปุ่มต่อแถว) --- */
+.numpad-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* แบ่งเป็น 3 คอลัมน์เท่าๆ กัน */
+    gap: 0; /* ไม่เว้นช่องว่างระหว่างปุ่ม (เพื่อให้เส้นขอบติดกัน) */
+    border: 1px solid #000; /* กรอบล้อมรอบปุ่มทั้งหมด */
+    margin-bottom: 20px;
+}
+
+.numpad-container button {
+    padding: 20px 0;      /* เพิ่มความสูงให้ปุ่มกดง่าย */
+    font-size: 1.2rem;
+    font-family: inherit;
+    background: #fff;
+    border: 1px solid #000; /* สร้างกรอบให้แต่ละปุ่มชัดเจน */
+    cursor: pointer;
+    width: 100%;          /* ให้ปุ่มขยายเต็มช่อง Grid */
+}
+
+.numpad-container button:active {
+    background-color: #ddd; /* เปลี่ยนสีเมื่อกด */
+}
+
+/* --- ส่วน Operators (เครื่องหมาย) และ AC --- */
+.controls-container {
+    margin-top: 20px;       /* เว้นระยะห่างจากปุ่มตัวเลขด้านบน */
+    border: 1px solid #000; /* กรอบสี่เหลี่ยมล้อมรอบทั้งหมด */
+    padding: 20px;          /* ระยะห่างจากขอบถึงปุ่มข้างใน */
+    
+    /* ใช้ Grid จัดเรียงปุ่ม */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* แบ่งเป็น 3 คอลัมน์ (เหมือนปุ่มตัวเลข) */
+    gap: 10px;              /* ระยะห่างระหว่างปุ่ม */
+    justify-items: center;  /* จัดปุ่มให้อยู่กึ่งกลางของช่อง */
+}
+
+/* ปรับแต่งปุ่มเครื่องหมาย */
+.controls-container button {
+    background: none;       /* ไม่เอาสีพื้นหลัง */
+    border: none;           /* ไม่เอาเส้นขอบปุ่ม (ให้ดูเหมือน Text ตามภาพ) */
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 10px;
+    width: 100%;            /* ให้พื้นที่คลิกเต็มช่อง */
+}
+
+.controls-container button:hover {
+    background-color: #f0f0f0; /* มีสีเทาจางๆ เวลาเอาเมาส์ไปชี้ */
+    font-weight: bold;
+}
+
+/* ส่วน History */
+.history-container {
+    margin-top: 20px;
+    border-top: 2px solid #000;
+    padding-top: 10px;
+}
+
+#history-list {
+    margin: 10px 0;
+    padding-left: 10px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.latest-label {
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
