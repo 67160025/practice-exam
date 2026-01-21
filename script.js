@@ -58,39 +58,34 @@ function appendDecimal() {
 
 // --- 4. Function: calculate ---
 function calculate() {
-    // ถ้าไม่มี operator หรือไม่มี operand1 ให้จบการทำงาน
     if (operator === null || shouldResetDisplay) return;
 
     const num1 = parseFloat(operand1);
     const num2 = parseFloat(currentDisplay);
     let result = 0;
 
-    // Rules: ตรวจสอบ Division by Zero
     if (operator === '/' && num2 === 0) {
         alert("Cannot divide by zero");
         clearAll();
         return;
     }
 
-    // 4. ทำการคำนวณ
     switch (operator) {
         case '+': result = num1 + num2; break;
         case '-': result = num1 - num2; break;
         case '*': result = num1 * num2; break;
         case '/': result = num1 / num2; break;
     }
+    result = parseFloat(result.toFixed(10)); 
 
-    // 5. บันทึกลง history "a op b = result"
     addHistory(operand1, operator, currentDisplay, result);
 
-    // 6. อัพเดท display และ State
     currentDisplay = result.toString();
-    operand1 = result; // เก็บผลลัพธ์ไว้เผื่อคำนวณต่อ
+    operand1 = result;
     operator = null;
     shouldResetDisplay = true;
     updateDisplay();
 }
-
 // --- 5. Function: clearAll ---
 function clearAll() {
     currentDisplay = "0";
